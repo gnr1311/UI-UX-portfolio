@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UX Designer Portfolio - G Narendran</title>
+  <meta name="description" content="G Narendran — UX Designer portfolio featuring UI/UX case studies, Figma prototypes, and interactive work." />
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0f1220;
+      --bg2: #1b1f36;
+      --text: #e9ecf1;
+      --muted: #b6bdd2;
+      --accent: #ff9800;
+      --card: #f4f4f4;
+      --shadow: 0 10px 30px rgba(0,0,0,.15);
+      --radius: 14px;
+    }
+    html, body { height: 100%; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--text); background: linear-gradient(120deg, #4e54c8, #8f94fb); line-height: 1.6; }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; backdrop-filter: blur(8px);
+      background: rgba(15,18,32,.6); border-bottom: 1px solid rgba(255,255,255,.06);
+      padding: .7em 1.5em; display: flex; justify-content: center; z-index: 20; animation: slideIn .8s ease-out;
+    }
+    nav ul { list-style: none; display: flex; gap: 1.2em; }
+    nav a { color: #fff; text-decoration: none; font-weight: 600; letter-spacing: .2px; }
+    nav a:hover { color: var(--accent); }
+
+    /* Sections */
+    section { padding: 5.5em 1.25em 3.5em; min-height: 100vh; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* Hero */
+    .home {
+      position: relative; display: grid; place-items: center; text-align: center;
+      color: #fff; overflow: hidden;
+    }
+    .hero { position: relative; z-index: 1; }
+    .home h1 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: .4em; animation: textZoom 1s ease-in-out; }
+    .home p.sub { font-size: clamp(1rem, 1.6vw, 1.25rem); color: #eef; opacity: .95; }
+    #three-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+
+    /* Cards */
+    .card { background: var(--card); color: #222; border-radius: var(--radius); padding: 2em; box-shadow: var(--shadow); }
+    .stack { display: grid; gap: 1.25em; }
+
+    /* About */
+    .about .lead { font-size: 1.05rem; color: #333; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1em; }
+    .skill { display: grid; gap: .6em; }
+    .skill b { color: #111; }
+    .progress-bar { width: 100%; background: #e8ebf2; height: 12px; border-radius: 999px; overflow: hidden; }
+    .progress { height: 100%; background: #4caf50; transition: width 1s ease-in-out; }
+    .tools { display: flex; flex-wrap: wrap; gap: .5em; margin-top: .6em; }
+    .badge { background: #111; color: #fff; border-radius: 999px; padding: .35em .7em; font-size: .85rem; }
+
+    /* Projects */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25em; }
+    .project .title { font-size: 1.15rem; font-weight: 800; color: #222; }
+    .project .meta { color: #444; font-size: .95rem; }
+    .project a { color: #0b5cff; text-decoration: none; font-weight: 600; }
+    .project a:hover { text-decoration: underline; }
+
+    /* Contact */
+    form { display: grid; gap: .9em; }
+    input, textarea { padding: .9em 1em; font-size: 1rem; border: 1px solid #d8dbe6; border-radius: 10px; }
+    button { padding: .9em 1.1em; font-size: 1rem; color: #fff; background: #333; border: none; border-radius: 10px; cursor: pointer; font-weight: 700; }
+    button:hover { background: var(--accent); }
+
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideIn { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+    @keyframes textZoom { from { transform: scale(.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  </style>
+</head>
+<body>
+  <!-- Nav -->
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="home">
+    <canvas id="three-canvas" aria-hidden="true"></canvas>
+    <div class="hero container">
+      <h1>G Narendran — UX Designer</h1>
+      <p class="sub">Designing intuitive, accessible, and delightful digital experiences.</p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="card stack">
+        <h2 style="text-align:center">About Me</h2>
+        <p class="lead">
+          I craft user-centered interfaces by blending <b>design thinking</b>, <b>rapid prototyping</b>, and
+          <b>usability testing</b>. I prioritize clarity, accessibility, and measurable outcomes.
+          With a foundation in front‑end development, I collaborate smoothly with engineering to
+          ensure designs ship as intended.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="skills">
+    <div class="container stack">
+      <div class="card">
+        <h2 style="text-align:center">Core UX Skills</h2>
+        <div class="skills-grid" role="list">
+          <div class="skill" role="listitem">
+            <b>UI/UX Design</b>
+            <div class="progress-bar"><div class="progress" style="width: 90%"></div></div>
+            <small class="meta">Visual hierarchy, layouts, accessibility (WCAG), design systems</small>
+          </div>
+          <div class="skill" role="listitem">
+            <b>Figma & Prototyping</b>
+            <div class="progress-bar"><div class="progress" style="width: 88%"></div></div>
+            <small class="meta">Auto‑layout, components, interactive flows</small>
+          </div>
+          <div class="skill" role="listitem">
+            <b>User Research & Wireframing</b>
+            <div class="progress-bar"><div class="progress" style="width: 80%"></div></div>
+            <small class="meta">Personas, task flows, low‑fi to hi‑fi</small>
+          </div>
+          <div class="skill" role="listitem">
+            <b>Usability Testing</b>
+            <div class="progress-bar"><div class="progress" style="width: 75%"></div></div>
+            <small class="meta">Test plans, observation, insights → iterations</small>
+          </div>
+        </div>
+        <div class="tools" aria-label="Tools">
+          <span class="badge" title="Tool">Figma</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="text-align:center">Additional Skills</h2>
+        <div class="skills-grid">
+          <div class="skill"><b>JavaScript & Front‑End</b><div class="progress-bar"><div class="progress" style="width: 70%"></div></div></div>
+          <div class="skill"><b>Java & Python</b><div class="progress-bar"><div class="progress" style="width: 75%"></div></div></div>
+          <div class="skill"><b>MySQL</b><div class="progress-bar"><div class="progress" style="width: 70%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects / Work -->
+  <section id="projects" class="projects">
+    <div class="container">
+      <div class="card">
+        <h2 style="text-align:center">My UX Work</h2>
+        <div class="projects-grid">
+          <!-- Daily UI: Day 6 -->
+          <article class="project card" style="padding:1.2em">
+            <div class="title">Messaging app UX Design</div>
+            <p class="meta">Interactive prototype to practice micro‑interactions and flow clarity.</p>
+            <p><a href="https://www.figma.com/proto/9m7xH7DeHvHcUynLZGpQ1L/DAILY-UI-CHALLENGE-6?t=i6dsA9AujyG3ANrM-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&node-id=1-2&starting-point-node-id=1%3A2" target="_blank" rel="noopener">View Prototype ↗</a></p>
+          </article>
+
+          <!-- Daily UI: Day 9 -->
+          <article class="project card" style="padding:1.2em">
+            <div class="title">Music player user experience design</div>
+            <p class="meta">Visual design exploration focused on layout, color, and typography.</p>
+            <p><a href="https://www.figma.com/design/krgwIUz47Cab9jKoSSTc5j/DAY-9-DailyUI-CHALLENGE?t=alDjVbvGQBdmpeLq-1" target="_blank" rel="noopener">View Design ↗</a></p>
+          </article>
+
+          <!-- Daily UI: Day 2 -->
+          <article class="project card" style="padding:1.2em">
+            <div class="title">White/Dark theme shifting payment page design</div>
+            <p class="meta">Auth flow prototype exploring onboarding and sign‑in friction reduction.</p>
+            <p><a href="https://www.figma.com/proto/jaiAUvhXKQzNK2ZrPw4W9b/Daily-UI-Challenge-2?t=CfapMZjOvtBAeDxA-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&node-id=55-54&starting-point-node-id=27%3A2" target="_blank" rel="noopener">View Prototype ↗</a></p>
+          </article>
+
+          <!-- Socratic AI (UI Focus) -->
+          <article class="project card" style="padding:1.2em">
+            <div class="title">Republic day Invitation card design</div>
+            <p class="meta">Designed key icons and dynammic way of presenting an invitation card.</p>
+            <p><a href="https://www.figma.com/design/LCzHBs29GNEhnEawNzcae8/Republic-day-2025-invitation-card?node-id=0-1&t=J8wiZf6gfJWowrZ0-1" target="_blank" rel="noopener">View Design ↗</a></p>
+          </article>
+
+          <!-- Railway System UI Redesign -->
+          <article class="project card" style="padding:1.2em">
+            <div class="title">Boarding Pass UI/UX Redesign</div>
+            <p class="meta">Re‑imagined layout of boarding pass to reduce friction; produced wireframes and hi‑fi screens.</p>
+            <p><a href="https://www.figma.com/design/WvuLhI9KAe1doKpzSMYRls/Day-24?t=J8wiZf6gfJWowrZ0-1" target="_blank" rel="noopener">View Design ↗</a></p>
+          </article>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="card">
+        <h2 style="text-align:center">Contact Me</h2>
+        <form name="contact" onsubmit="event.preventDefault(); alert('Thanks! I\'ll get back to you soon.');">
+          <label>
+            <span class="sr-only">Name</span>
+            <input type="text" placeholder="Name" required aria-label="Name" />
+          </label>
+          <label>
+            <span class="sr-only">Email</span>
+            <input type="email" placeholder="Email" required aria-label="Email" />
+          </label>
+          <label>
+            <span class="sr-only">Location</span>
+            <input type="text" placeholder="Location" aria-label="Location" />
+          </label>
+          <label>
+            <span class="sr-only">Message</span>
+            <textarea placeholder="Message" rows="2" required aria-label="Message"></textarea>
+          </label>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/110/three.min.js"></script>
+  <script>
+    // Scene setup
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const canvas = document.getElementById('three-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    function size(){ renderer.setSize(window.innerWidth, window.innerHeight); }
+    size();
+
+    // Torus wireframe
+    const torus = new THREE.Mesh(
+      new THREE.TorusGeometry(10, 3, 16, 100),
+      new THREE.MeshBasicMaterial({ color: 0xff6347, wireframe: true })
+    );
+    scene.add(torus);
+
+    // Cube
+    const cube = new THREE.Mesh(
+      new THREE.BoxGeometry(),
+      new THREE.MeshStandardMaterial({ color: 0x0077ff })
+    );
+    cube.position.set(15, 0, 0);
+    scene.add(cube);
+
+    // Sphere
+    const sphere = new THREE.Mesh(
+      new THREE.SphereGeometry(5, 32, 32),
+      new THREE.MeshStandardMaterial({ color: 0x00ff00 })
+    );
+    sphere.position.set(-10, 5, 0);
+    scene.add(sphere);
+
+    // Particles
+    const particlesGeometry = new THREE.BufferGeometry();
+    const particlesCount = 2000;
+    const posArray = new Float32Array(particlesCount * 3);
+    for (let i = 0; i < posArray.length; i++) posArray[i] = (Math.random() - 0.5) * 100;
+    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+    const particles = new THREE.Points(particlesGeometry, new THREE.PointsMaterial({ size: 0.05, color: 0xffffff }));
+    scene.add(particles);
+
+    // Light
+    const pointLight = new THREE.PointLight(0xffffff, 1); pointLight.position.set(5, 5, 5); scene.add(pointLight);
+
+    camera.position.z = 30;
+
+    // Resize handler
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      size();
+    });
+
+    // Animate
+    function animate() {
+      requestAnimationFrame(animate);
+      torus.rotation.x += 0.01; torus.rotation.y += 0.01;
+      cube.rotation.x += 0.08; cube.rotation.y += 0.09;
+      sphere.rotation.y += 0.02; sphere.rotation.x += 0.01;
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
+
+
+</style>
